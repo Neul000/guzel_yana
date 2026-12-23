@@ -169,7 +169,7 @@ body[data-g="m"] #mascot .tie{display:inline}
 .buy{margin-top:auto;padding-top:16px;border-top:1px dashed var(--line);display:grid;gap:10px}
 .sizes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sz{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 10px;font:500 14px var(--body);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
-.sz b{font:700 1.05rem/1.1 var(--body);color:var(--d)}
+.sz b{font:700 1.2rem/1.1 var(--body);color:var(--d)}
 .sz[aria-pressed="true"]{border-color:var(--d);box-shadow:0 0 0 1px var(--d) inset;background:var(--t)}
 .order{background:var(--d);border-color:var(--d);width:100%}
 .empty{color:var(--muted);padding:40px 0;text-align:center}
@@ -188,6 +188,11 @@ body[data-g="m"] #mascot .tie{display:inline}
 .about-g h3{font-family:var(--display);font-size:1.6rem;margin:0}
 .disc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15px;color:var(--muted)}
 .disc b{color:var(--ink)}
+.kind{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:#fff4f7;border:1px solid #f3c6d3;border-radius:16px;padding:14px 16px;color:var(--ink);font-size:15px;line-height:1.55;margin:14px 0}
+.kind svg{width:26px;height:26px;color:var(--acc-d);margin-top:2px}
+.kind p{margin:0}.kind p+p{margin-top:6px}
+.sheet.cart .kind{font-size:14px;margin:12px 0 0;padding:12px 14px}
+
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .steps li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--acc-t);color:var(--acc-d);font-weight:700;display:grid;place-items:center}
@@ -288,6 +293,16 @@ footer{background:#fff;border-top:1px solid var(--line);padding-block:56px calc(
 @media (prefers-reduced-motion:no-preference){.sheet{animation:pop .22s ease-out}@keyframes pop{from{transform:translateY(16px);opacity:0}}}
 body.lock{overflow:hidden}
 body{font-variant-numeric:lining-nums}
+.langbtn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 14.5px var(--body);cursor:pointer;flex:none}
+.langbtn svg{width:19px;height:19px}
+@media (max-width:820px){.langbtn{margin-left:auto}.langbtn+.cartbtn{margin-left:0}}
+@media (max-width:420px){.site .wrap{gap:8px}}
+html[lang="en"] .card .like{display:none}
+@media (min-width:821px){.site .nav{margin-inline:auto}}
+.mark{white-space:nowrap;flex:none}.navlang{display:none}
+@media (max-width:480px){#langBtn{display:none}.navlang{display:inline-flex;margin:12px 8px 0;justify-self:start;align-self:flex-start}.cartbtn{margin-left:auto}}
+@media (max-width:360px){.site .mark .gz{font-size:1.3rem}.site .mark .by{font-size:1.05rem}}
+
 /* accessibility helpers */
 .skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font:600 15px var(--body);text-decoration:none}
 .skip:focus{top:12px}
@@ -384,7 +399,9 @@ body{font-variant-numeric:lining-nums}
       <a href="#galeri" data-nav="galeri">Galeri</a>
       <a href="#about" data-nav="about">About</a>
       <a href="#contact" data-nav="contact">Contact</a>
+      <button class="langbtn navlang" data-langbtn type="button" lang="en" aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="lt">English</span></button>
     </nav>
+    <button class="langbtn" id="langBtn" data-langbtn type="button" lang="en" aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span class="lt">EN</span></button>
     <button class="cartbtn" id="cartBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="lbl">Troli</span><span class="n" id="cartN" data-z="1">0</span><span class="sr" id="cartSr"> barang</span></button>
   </div>
 </header>
@@ -476,6 +493,7 @@ body{font-variant-numeric:lining-nums}
           <li><span>Tekan <b>Tambah ke troli</b>. Boleh tambah banyak bau dan saiz.</span></li>
           <li><span>Buka <b>Troli</b> di atas, kemudian tekan <b>Hantar order via WhatsApp</b>. Senarai order dan jumlah harga akan siap ditulis untuk anda. Hanya tekan hantar.</span></li>
         </ol>
+        <div class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.1 4.4 2.5.8-1.4 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg><div><p>Hai! Seller kami, Yana, ialah OKU penglihatan. Dia baca dan balas setiap mesej sendiri guna pembaca skrin.</p><p>Kalau balasan lambat sikit, mohon bersabar ya. Mesej teks yang ringkas dan jelas sangat membantu.</p></div></div>
         <div class="disc"><b>Please note:</b> Our fragrances are inspired-by products and are not the original branded perfumes. Güzel by Yana is an independent seller and is not affiliated with, endorsed by, or sponsored by the referenced fragrance brands. Nama jenama digunakan sebagai rujukan bau sahaja.</div>
       </div>
       <div>
@@ -484,6 +502,7 @@ body{font-variant-numeric:lining-nums}
         <details><summary>Bau sama 100% dengan original ke?</summary><p>Bau dibuat untuk menyerupai original, tetapi mungkin berbeza sedikit dari segi kekuatan dan ketahanan.</p></details>
         <details><summary>Berapa harga?</summary><p>10 ml RM18 dan 35 ml RM36. Harga sama untuk semua bau.</p></details>
         <details><summary>Apa maksud Ringan, Sederhana dan Kuat?</summary><p>Ringan: lembut, sesuai untuk harian dan pejabat. Sederhana: boleh dihidu dari dekat. Kuat: tahan lama dan lebih menonjol, spray sedikit pun sudah cukup.</p></details>
+        <details><summary>Kenapa balasan kadang-kadang lambat sikit?</summary><p>Hai! Seller kami, Yana, ialah OKU penglihatan. Dia baca dan balas setiap mesej sendiri guna pembaca skrin. Kalau balasan lambat sikit, mohon bersabar ya. Mesej teks yang ringkas dan jelas sangat membantu.</p></details>
         <details><summary>Kenapa perlu order melalui butang pada kad?</summary><p>Supaya mesej anda terus mengandungi nombor, nama, saiz dan harga perfume. Ini memudahkan kami memproses order anda dengan cepat dan tepat.</p></details>
       </div>
     </div>
@@ -730,7 +749,7 @@ try{new IntersectionObserver(es=>es.forEach(en=>$("#fab").classList.toggle("hide
 
 // ---------- accessibility: live announcements ----------
 let annOK=false,annT=0;
-function say(m){const l=$("#live");l.textContent="";setTimeout(()=>{l.textContent=m;},80);}
+function say(m){m=T(m);const l=$("#live");l.textContent="";setTimeout(()=>{l.textContent=m;},80);}
 ["input","click"].forEach(ev=>{document.querySelector(".panel").addEventListener(ev,()=>{annOK=true;},true);$("#pager").addEventListener(ev,()=>{annOK=true;},true);});
 function addTxt(r,s){return `Tambah ${s} ml ke troli`;}
 function addLbl(r,s){return `Tambah ${r[1]}, ${s} ml, RM${PRICE[s]}, ke troli${r[9]==="pre"?", pre-order":""}`;}
@@ -777,7 +796,7 @@ $("#grid").addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)r
 function hintText(a,b){ // cadangan tambah 1 botol lagi untuk jimat
   if(!promoOn())return "";
   const now=priceOf(a,b).total,save35=36-(priceOf(a+1,b).total-now),save10=18-(priceOf(a,b+1).total-now);
-  if(save35<=0&&save10<=0)return "";
+  if(save35<3&&save10<3)return ""; // cadang hanya bila jimat sekurang-kurangnya RM3
   return save35>=save10?`Tambah 1 lagi botol 35 ml untuk jimat RM${save35} lagi.`:`Tambah 1 lagi botol 10 ml untuk jimat RM${save10} lagi.`;
 }
 function setsText(p){const o=[];
@@ -802,6 +821,7 @@ function renderCart(){
 <div class="csum">${p.total<p.normal?`<div class="crow"><span>Harga biasa</span><s>RM${p.normal}</s></div><div class="crow save"><span>Promo Krismas</span><span>&minus;RM${p.normal-p.total}</span></div><ul class="sets">${sets.map(s=>`<li>${s}</li>`).join("")}</ul>`:""}
 <div class="crow tot"><span>Jumlah</span><b>RM${p.total}</b></div>${h?`<p class="hint">${h}</p>`:""}
 <p class="cnote">Seller akan sahkan stok dan jumlah akhir dalam WhatsApp.</p></div>
+<div class="kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.1 4.4 2.5.8-1.4 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg><div><p>Yana, seller kami, ialah OKU penglihatan dan balas mesej guna pembaca skrin. Mesej order ni dah siap tersusun untuk dia.</p><p>Mohon bersabar kalau balasan lambat sikit ya. Terima kasih!</p></div></div>
 <div class="cbtns"><a class="btn" id="cwa" target="_blank" rel="noopener" href="${waCart()}">Hantar order via WhatsApp</a><button class="btn ghost" type="button" data-cgo>Sambung pilih bau</button><button class="rm" type="button" id="cclear">Kosongkan troli</button></div>`;
 }
 $("#cbody").addEventListener("click",e=>{const q=e.target.closest("[data-d]"),r=e.target.closest("[data-rm]");
@@ -855,7 +875,61 @@ function openPromo(kind,s){
 if(promoOn()){$("#pbar").hidden=false;$("#pbarBtn").addEventListener("click",()=>openPromo("welcome"));
   if(!ssGet("guzelPromo"))setTimeout(()=>{if(!dlg&&$("#qmodal").hidden){ssSet("guzelPromo");openPromo("welcome");}},1500);}
 cartBadge();
+
+// ---------- bahasa: BM / English ----------
+const I18N_T={"Langkau ke katalog perfume": "Skip to perfume catalogue", "20 Dis – 3 Jan: 2 botol 35 ml RM66, 2 botol 10 ml RM33, 35 ml + 10 ml RM50.": "20 Dec – 3 Jan: 2 × 35 ml RM66, 2 × 10 ml RM33, 35 ml + 10 ml RM50.", "Lihat promo": "See promo", "Wanita": "Women", "Lelaki": "Men", "Galeri": "Gallery", "Troli": "Cart", "barang": "items", "Discover a fragrance that feels like you. Setiap bau diterangkan dalam bahasa mudah, dengan panduan kekuatan dan bila sesuai dipakai.": "Discover a fragrance that feels like you. Every scent is explained in simple words, with a strength guide and when to wear it.", "Cuba kuiz": "Try the quiz", "Harga sama untuk semua bau": "Same price for every scent", "Hai! Saya boleh tolong.": "Hi! I can help.", "Tak tahu nak pilih yang mana? Jawab 4 soalan ringkas, dan saya cadangkan bau yang sesuai untuk anda.": "Not sure which one to pick? Answer 4 quick questions and I'll suggest scents that suit you.", "Mula kuiz": "Start quiz", "Pilih koleksi, cari bau kegemaran, kemudian pilih saiz dan order terus melalui WhatsApp.": "Choose a collection, find your favourite scent, pick a size and order through WhatsApp.", "bau": "scents", "Tapis": "Filter", "Jenis bau": "Scent type", "Bila pakai": "When to wear", "Kekuatan": "Strength", "Kosongkan tapisan": "Clear filters", "Tunjuk semua": "Show all", "Tiada perfume yang padan. Cuba carian lain atau kosongkan tapisan.": "No matching perfumes. Try another search or clear the filters.", "Galeri Güzel": "Güzel Gallery", "Botol sebenar Güzel by Yana. Botol petak 10 ml, botol silinder 35 ml. Label pink untuk koleksi wanita, label biru untuk koleksi lelaki.": "Real Güzel by Yana bottles. Square 10 ml bottles and cylinder 35 ml bottles. Pink labels for the women's collection, blue labels for the men's.", "Pink untuk wanita, biru untuk lelaki": "Pink for women, blue for men", "Botol petak 10 ml": "Square 10 ml bottle", "Petak 10 ml · Silinder 35 ml": "Square 10 ml · Cylinder 35 ml", "Botol silinder 35 ml": "Cylinder 35 ml bottle", "Cara order": "How to order", "Pilih koleksi": "Choose the", "atau": "or", ", atau cuba kuiz Find Your Scent.": "collection, or try the Find Your Scent quiz.", "Pada kad perfume, pilih saiz": "On the perfume card, choose", "Tekan": "Tap", "Tambah ke troli": "Add to cart", ". Boleh tambah banyak bau dan saiz.": ". You can add as many scents and sizes as you like.", "Buka": "Open the", "di atas, kemudian tekan": "at the top, then tap", "Hantar order via WhatsApp": "Send order via WhatsApp", ". Senarai order dan jumlah harga akan siap ditulis untuk anda. Hanya tekan hantar.": ". Your order list and total will be written for you. Just tap send.", "Our fragrances are inspired-by products and are not the original branded perfumes. Güzel by Yana is an independent seller and is not affiliated with, endorsed by, or sponsored by the referenced fragrance brands. Nama jenama digunakan sebagai rujukan bau sahaja.": "Our fragrances are inspired-by products and are not the original branded perfumes. Güzel by Yana is an independent seller and is not affiliated with, endorsed by, or sponsored by the referenced fragrance brands. Brand names are used as scent references only.", "Soalan lazim": "FAQ", "Adakah ini perfume original?": "Are these original perfumes?", "Tidak. Semua perfume Güzel by Yana ialah wangian inspired-by. Bau dibuat menyerupai perfume rujukan, tetapi bukan produk asal jenama tersebut.": "No. All Güzel by Yana perfumes are inspired-by fragrances. Each scent is made to resemble the reference perfume, but it is not the brand's original product.", "Bau sama 100% dengan original ke?": "Does it smell 100% like the original?", "Bau dibuat untuk menyerupai original, tetapi mungkin berbeza sedikit dari segi kekuatan dan ketahanan.": "Each scent is made to resemble the original, but strength and longevity may differ slightly.", "Berapa harga?": "How much is it?", "10 ml RM18 dan 35 ml RM36. Harga sama untuk semua bau.": "10 ml RM18 and 35 ml RM36. Same price for every scent.", "Apa maksud Ringan, Sederhana dan Kuat?": "What do Light, Medium and Strong mean?", "Ringan: lembut, sesuai untuk harian dan pejabat. Sederhana: boleh dihidu dari dekat. Kuat: tahan lama dan lebih menonjol, spray sedikit pun sudah cukup.": "Light: soft, good for daily wear and the office. Medium: noticeable up close. Strong: long-lasting and more noticeable, a little spray is enough.", "Kenapa perlu order melalui butang pada kad?": "Why order through the buttons on the site?", "Supaya mesej anda terus mengandungi nombor, nama, saiz dan harga perfume. Ini memudahkan kami memproses order anda dengan cepat dan tepat.": "So your message already includes the perfume number, name, size and price. This helps us process your order quickly and accurately.", "Jom jadi geng Güzel!": "Join the Güzel gang!", "Ikuti": "Follow", "Follow kami untuk update bau baru, stok dan promosi terkini.": "Follow us for new scents, stock updates and the latest promotions.", "Koleksi": "Collection", "Maklumat": "Information", "Untuk order, tambah perfume ke": "To order, add perfumes to the", "troli": "cart", ", kemudian tekan": ", then tap", ". Senarai order dan jumlah harga akan siap ditulis.": ". Your order list and total will be written for you.", "Wangian inspired-by. Bukan produk jenama asal.": "Inspired-by fragrances. Not the original branded products.", "Jawab 4 soalan ringkas, saya cadangkan bau yang sesuai.": "Answer 4 quick questions and I'll suggest scents that suit you.", "Troli anda": "Your cart", "Tengok troli": "View cart", "Manis, vanila, dessert": "Sweet, vanilla, dessert", "Buah-buahan, ceria": "Fruity, cheerful", "Bunga, bedak, musk lembut": "Flowers, powder, soft musk", "Laut, limau, sabun, herba": "Ocean, citrus, soap, herbs", "Kayu, oud, rempah, kulit": "Wood, oud, spice, leather", "Semua": "All", "Office / kelas": "Office / class", "Event / majlis": "Events / functions", "Malam": "Night", "Date / romantik": "Date / romantic", "Remaja": "Teens", "Dewasa": "Adults", "Cuaca panas": "Hot weather", "Ringan": "Light", "Sederhana": "Medium", "Kuat": "Strong", "Bunga": "Floral", "Buah": "Fruity", "Manis": "Sweet", "Segar": "Fresh", "Limau": "Citrus", "Musk": "Musky", "Hangat": "Warm", "Kayu": "Woody", "Herba": "Herbal", "Kulit": "Leather", "Habis stok": "Out of stock", "Lebih maskulin": "More masculine", "Lebih feminin": "More feminine", "Bau ini habis stok buat masa ini.": "This scent is out of stock for now.", "atau order terus via WhatsApp": "or order directly via WhatsApp", "Tiada perfume yang padan. Cuba carian lain.": "No matching perfumes. Try another search.", "← Sebelum": "← Previous", "Seterusnya →": "Next →", "Bau macam mana yang awak suka?": "What kind of scent do you like?", "Nak pakai bila?": "When will you wear it?", "Hari-hari": "Every day", "Kelas, keluar santai": "Class, casual outings", "Kemas, tak menusuk": "Neat, not overpowering", "Kenduri, dinner": "Weddings, dinners", "Untuk pasangan": "For your partner", "Keluar malam": "Nights out", "Segar bila berpeluh": "Fresh even when you sweat", "Suka bau yang kuat ke lembut?": "Do you like strong or soft scents?", "Lembut": "Soft", "Ringan, dekat-dekat je": "Light, only up close", "Boleh dihidu bila dekat": "Noticeable up close", "Tahan lama, orang perasan": "Long-lasting, people notice", "Tak kisah": "Don't mind", "Nak saiz mana?": "Which size?", "Nak cuba dulu": "Just want to try", "Untuk pakai lama": "To use for longer", "Kembali": "Back", "Troli masih kosong.": "Your cart is empty.", "Pilih bau": "Choose scents", "Buang": "Remove", "Harga biasa": "Usual price", "Promo Krismas": "Christmas promo", "Jumlah": "Total", "Seller akan sahkan stok dan jumlah akhir dalam WhatsApp.": "The seller will confirm stock and the final total on WhatsApp.", "Sambung pilih bau": "Keep shopping", "Kosongkan troli": "Empty cart", "Troli dikosongkan.": "Cart emptied.", "Troli kosong.": "Cart is empty.", "20 Dis 2026 – 3 Jan 2027": "20 Dec 2026 – 3 Jan 2027", "Harga istimewa bila beli 2 botol, untuk diri sendiri atau hadiah orang tersayang.": "Special prices when you buy 2 bottles, for yourself or as a gift for someone special.", "2 botol 35 ml": "2 × 35 ml bottles", "botol silinder": "cylinder bottle", "2 botol 10 ml": "2 × 10 ml bottles", "botol petak": "square bottle", "1 botol 35 ml + 1 botol 10 ml": "1 × 35 ml + 1 × 10 ml", "Tambah 2 botol ke troli, harga promo dikira automatik.": "Add 2 bottles to your cart and the promo price is applied automatically.", "Mula pilih bau": "Start shopping", "Eh, tunggu dulu!": "Wait a moment!", "Barang pertama dah masuk troli. Tambah 1 lagi botol dan nikmati harga promo:": "Your first item is in the cart. Add 1 more bottle and enjoy the promo price:", "Tambah 1 lagi botol 35 ml: 2 botol jadi RM66, jimat RM6.": "Add 1 more 35 ml bottle: both for RM66, save RM6.", "Atau tambah 1 botol 10 ml: kedua-dua jadi RM50, jimat RM4.": "Or add a 10 ml bottle: both for RM50, save RM4.", "Tambah 1 lagi botol 10 ml: 2 botol jadi RM33, jimat RM3.": "Add 1 more 10 ml bottle: both for RM33, save RM3.", "Atau tambah 1 botol 35 ml: kedua-dua jadi RM50, jimat RM4.": "Or add a 35 ml bottle: both for RM50, save RM4.", "Harga promo dikira automatik dalam troli. Sah sehingga 3 Januari.": "The promo price is applied automatically in your cart. Valid until 3 January.", "Pilih 1 lagi bau": "Choose 1 more scent", "Hai! Seller kami, Yana, ialah OKU penglihatan. Dia baca dan balas setiap mesej sendiri guna pembaca skrin.": "Hi! Our seller, Yana, is visually impaired. She reads and replies to every message herself using a screen reader.", "Kalau balasan lambat sikit, mohon bersabar ya. Mesej teks yang ringkas dan jelas sangat membantu.": "If a reply takes a little longer, please be patient. Short, clear text messages help a lot.", "Hai! Seller kami, Yana, ialah OKU penglihatan. Dia baca dan balas setiap mesej sendiri guna pembaca skrin. Kalau balasan lambat sikit, mohon bersabar ya. Mesej teks yang ringkas dan jelas sangat membantu.": "Hi! Our seller, Yana, is visually impaired. She reads and replies to every message herself using a screen reader. If a reply takes a little longer, please be patient. Short, clear text messages help a lot.", "Kenapa balasan kadang-kadang lambat sikit?": "Why might replies take a little longer?", "Yana, seller kami, ialah OKU penglihatan dan balas mesej guna pembaca skrin. Mesej order ni dah siap tersusun untuk dia.": "Yana, our seller, is visually impaired and replies using a screen reader. This order message is already neatly arranged for her.", "Mohon bersabar kalau balasan lambat sikit ya. Terima kasih!": "Please be patient if a reply takes a little longer. Thank you!"}, I18N_A={"Promo Krismas": "Christmas promo", "Güzel by Yana, ke atas": "Güzel by Yana, back to top", "Buka menu": "Open menu", "Tutup menu": "Close menu", "Menu utama": "Main menu", "Pilih koleksi": "Choose collection", "Cari nama atau bau: bedak, laut, vanila...": "Search by name or scent: powdery, ocean, vanilla...", "Cari perfume": "Search perfumes", "Halaman katalog": "Catalogue pages", "Gambar besar": "Large photo", "Tutup gambar": "Close photo", "Buka kuiz Find Your Scent": "Open the Find Your Scent quiz", "Tutup kuiz": "Close quiz", "Tutup troli": "Close cart", "Tutup promo": "Close promo", "Halaman sebelum": "Previous page", "Halaman seterusnya": "Next page", "Kuantiti": "Quantity", "Dua botol Güzel 35 ml, label pink dan biru, atas cermin": "Two Güzel 35 ml bottles with pink and blue labels on a mirror", "Tiga botol Güzel 10 ml label pink dengan bunga": "Three pink-label Güzel 10 ml bottles with flowers", "Dua botol silinder Güzel 35 ml di antara bunga": "Two Güzel 35 ml cylinder bottles among flowers", "Botol Güzel koleksi lelaki: tiga botol petak 10 ml dan satu botol silinder 35 ml": "Güzel men's collection: three square 10 ml bottles and one 35 ml cylinder bottle", "Botol Güzel koleksi lelaki": "Güzel men's collection bottles", "Botol Güzel label pink dengan reben renda putih": "Pink-label Güzel bottle with a white lace ribbon", "Botol silinder Güzel 35 ml label pink atas bulu pink": "Pink-label Güzel 35 ml cylinder bottle on pink fur", "Botol Güzel dengan reben emas": "Güzel bottle with a gold ribbon", "Botol Güzel dengan reben putih berhati": "Güzel bottle with a white heart ribbon", "Botol silinder Güzel 35 ml label biru atas bulu pink": "Blue-label Güzel 35 ml cylinder bottle on pink fur", "Bahasa Melayu": "Bahasa Melayu"};
+const I18N_P=[ // corak teks berubah-ubah
+ [/^Menunjukkan (\d+)–(\d+) daripada (\d+) perfume wanita$/,"Showing $1–$2 of $3 women's perfumes"],
+ [/^Menunjukkan (\d+)–(\d+) daripada (\d+) perfume lelaki$/,"Showing $1–$2 of $3 men's perfumes"],
+ [/^Menunjukkan (\d+)–(\d+) daripada (\d+) perfume yang padan$/,"Showing $1–$2 of $3 matching perfumes"],
+ [/^Soalan (\d+) \/ (\d+)$/,"Question $1 / $2"],
+ [/^Cadangan untuk anda: (\d+) perfume \(kekuatan dilonggarkan\)$/,"Suggestions for you: $1 perfumes (strength relaxed)"],
+ [/^Cadangan untuk anda: (\d+) perfume \(dilonggarkan\)$/,"Suggestions for you: $1 perfumes (filters relaxed)"],
+ [/^Cadangan untuk anda: (\d+) perfume$/,"Suggestions for you: $1 perfumes"],
+ [/^Tambah (\d+) ml ke troli$/,"Add $1 ml to cart"],
+ [/^(\d+) barang dalam troli$/,(m,n)=>n+(n==="1"?" item":" items")+" in cart"],
+ [/^Wanita, No\. /,"Women, No. "],[/^Lelaki, No\. /,"Men, No. "],
+ [/^(\d+) set 2 botol (\d+) ml \(RM(\d+)\)$/,"$1 set of 2 × $2 ml (RM$3)"],
+ [/^(\d+) set 35 ml \+ 10 ml \(RM(\d+)\)$/,"$1 set of 35 ml + 10 ml (RM$2)"],
+ [/^Tambah 1 lagi botol (\d+) ml untuk jimat RM(\d+) lagi\.$/,"Add 1 more $1 ml bottle to save RM$2 more."],
+ [/^· (.+)$/,(m,a)=>"· "+a.split(", ").map(x=>I18N_T[x]||x).join(", ")],
+ [/ ditambah\. Troli: (\d+) barang\.$/,(m,n)=>" added. Cart: "+n+(n==="1"?" item.":" items.")],
+ [/ ditambah ke troli\.$/," added to cart."],
+ [/, kuantiti (\d+)\./,", quantity $1."],[/ dibuang\./," removed."],[/Jumlah RM(\d+)\./,"Total RM$1."],[/Troli kosong\./,"Cart is empty."],
+];
+const I18N_PA=[
+ [/^Besarkan gambar: (.+)$/,(m,a)=>"Enlarge photo: "+(I18N_A[a]||a)],[/^Kekuatan (.+)$/,(m,a)=>"Strength "+(I18N_T[a]||a)],
+ [/^Pilih saiz untuk (.+)$/,"Choose size for $1"],[/^Tambah (.+), (\d+) ml, RM(\d+), ke troli(, pre-order)?$/,"Add $1, $2 ml, RM$3, to cart$4"],
+ [/^Order (.+) (\d+) ml terus via WhatsApp$/,"Order $1 $2 ml directly via WhatsApp"],[/^Troli, (\d+) barang$/,(m,n)=>"Cart, "+n+(n==="1"?" item":" items")],
+ [/^Kuantiti (.+)$/,"Quantity $1"],[/^Kurang satu (.+)$/,"One less $1"],[/^Tambah satu (.+)$/,"One more $1"],[/^Buang (.+) dari troli$/,"Remove $1 from cart"],
+ [/^harga biasa (RM\d+)$/,"usual price $1"],[/^Halaman (\d+) daripada (\d+)$/,"Page $1 of $2"],[/^Halaman (\d+)$/,"Page $1"],
+];
+let lang="ms";try{if(localStorage.getItem("guzelLang")==="en")lang="en";}catch(e){}
+function trS(s,attr){const d=attr?(I18N_A[s]||I18N_T[s]):I18N_T[s];if(d)return d;
+  let out=s,hit=false;for(const [re,to] of (attr?I18N_PA.concat(I18N_P):I18N_P)){if(re.test(out)){out=out.replace(re,to);hit=true;if(re.source.startsWith("^"))break;}}
+  return hit?out:null;}
+function T(s){return lang==="en"?(trS(s,false)||s):s;}
+const ORIG_T=new WeakMap(),ORIG_A=new WeakMap(),I18N_ATTRS=["aria-label","placeholder","alt"];
+function trNode(n){const raw=n.nodeValue,core=raw.trim();if(!core||!/[A-Za-z]/.test(core))return;const en=trS(core,false);if(en&&en!==core){ORIG_T.set(n,raw);n.nodeValue=raw.replace(core,en);}}
+function trAttr(el,a){const v=el.getAttribute(a);if(!v)return;const en=trS(v,true);if(en&&en!==v){let o=ORIG_A.get(el);if(!o){o={};ORIG_A.set(el,o);}o[a]=v;el.setAttribute(a,en);}}
+function trTree(root){if(root.nodeType===3){trNode(root);return;}if(root.nodeType!==1||root.closest&&root.closest("script,style,[data-langbtn]"))return;
+  I18N_ATTRS.forEach(a=>{if(root.hasAttribute(a))trAttr(root,a);});
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:x=>x.nodeType===1&&(x.tagName==="SCRIPT"||x.tagName==="STYLE"||x.hasAttribute("data-langbtn"))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let x;while((x=w.nextNode())){if(x.nodeType===3)trNode(x);else I18N_ATTRS.forEach(a=>{if(x.hasAttribute(a))trAttr(x,a);});}}
+const i18nObs=new MutationObserver(ms=>{if(lang!=="en")return;for(const m of ms){
+  if(m.type==="characterData")trNode(m.target);else if(m.type==="attributes")trAttr(m.target,m.attributeName);else m.addedNodes.forEach(trTree);}});
+function restoreTree(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let x;
+  while((x=w.nextNode())){if(x.nodeType===3){if(ORIG_T.has(x)){x.nodeValue=ORIG_T.get(x);ORIG_T.delete(x);}}else{const o=ORIG_A.get(x);if(o){for(const a in o)x.setAttribute(a,o[a]);ORIG_A.delete(x);}}}}
+function setLang(l,announce){lang=l;try{localStorage.setItem("guzelLang",l);}catch(e){}
+  document.documentElement.lang=l;const bs=document.querySelectorAll("[data-langbtn]");
+  if(l==="en"){trTree(document.body);i18nObs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS});
+    bs.forEach(b=>{b.querySelector(".lt").textContent=b.classList.contains("navlang")?"Bahasa Melayu":"BM";b.setAttribute("lang","ms");b.setAttribute("aria-label","Tukar ke Bahasa Melayu");});}
+  else{i18nObs.disconnect();restoreTree();chips();render(true);if(dlg&&dlg.id==="cartm")renderCart();
+    bs.forEach(b=>{b.querySelector(".lt").textContent=b.classList.contains("navlang")?"English":"EN";b.setAttribute("lang","en");b.setAttribute("aria-label","Switch to English");});}
+  if(announce)say(l==="en"?"Language changed to English.":"Bahasa ditukar ke Bahasa Melayu.");}
+document.querySelectorAll("[data-langbtn]").forEach(b=>b.addEventListener("click",()=>setLang(lang==="en"?"ms":"en",true)));
 chips();render();
+if(lang==="en")setLang("en");
 function loadFrom(url){return fetch(url,{cache:"no-store"}).then(r=>r.ok?r.text():null).then(t=>t&&fromCSV(t)).catch(()=>null);}
 (async()=>{let d=null;try{d=await loadFrom(SHEET_URL);if(!d)d=await loadFrom(CSV_FILE);}catch(e){}
   if(d){DATA=d;counts();chips();render(true);}})();
